@@ -41,6 +41,8 @@ export default function Logo({
           className={styles.mark}
           src={tone === "light" ? "/logo/mark-light.png" : "/logo/mark.png"}
           alt=""
+          // malé PNG (pár KB) – bez optimalizátoru, ať logo nezávisí na jeho limitech
+          unoptimized
           width={MARK_W}
           height={MARK_H}
         />
