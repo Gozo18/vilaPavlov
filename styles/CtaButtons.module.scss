@@ -1,0 +1,44 @@
+@import "./variables.scss";
+
+.cta {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(7vh + 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  z-index: 11;
+
+  @media (min-width: $md) {
+    right: 2rem;
+    bottom: calc(6vh + 3.5rem);
+  }
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  color: $white;
+  font-weight: 500;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.phone {
+  background-color: $success;
+}
+
+.inquiry {
+  background-color: $main;
+  border: 2px solid $white;
+}

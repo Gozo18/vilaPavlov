@@ -1,6 +1,7 @@
 import Head from "next/head"
 import { useRouter } from "next/router"
 import Header from "./Header"
+import CtaButtons from "./CtaButtons"
 
 const SITE_URL = "https://www.vilapavlov.cz"
 
@@ -44,6 +45,7 @@ export default function Layout({
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
       </Head>
+      <CtaButtons />
       <Header />
       <main>{children}</main>
     </>
