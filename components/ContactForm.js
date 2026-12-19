@@ -1,9 +1,10 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import styles from "../styles/ContactForm.module.scss"
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false)
   const [status, setStatus] = useState(null)
+  const startedAt = useRef(Date.now())
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -12,10 +13,12 @@ export default function ContactForm() {
 
     const form = e.target
     const formData = {
-      name: form.name.value,
+      name: form.fullname.value,
       email: form.email.value,
       subject: form.subject.value,
       message: form.message.value,
+      website: form.website.value, // honeypot – lidé ho nevyplní
+      elapsed: Date.now() - startedAt.current, // jak dlouho trvalo vyplnění
     }
 
     const res = await fetch("/api/contact", {
@@ -26,7 +29,7 @@ export default function ContactForm() {
       body: JSON.stringify(formData),
     })
 
-    const result = await res.json()
+    const result = await res.json().catch(() => ({}))
     setLoading(false)
 
     if (result.success) {
@@ -60,6 +63,17 @@ export default function ContactForm() {
 
       <form onSubmit={handleSubmit} className={styles.form}>
         <p>Pošlete nám Váš dotaz</p>
+
+        {/* Honeypot: skryté pole pro boty */}
+        <div
+          aria-hidden="true"
+          style={{ position: "absolute", left: "-9999px", height: 0, overflow: "hidden" }}
+        >
+          <label>
+            Web
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
 
         <div className={styles.formLine}>
           <label>
