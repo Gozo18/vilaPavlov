@@ -39,7 +39,7 @@ export default function Hero() {
               alt="Pohled na obec Pavlov, Mušovská jezera a vinice pod Pálavou"
               sizes="(max-width: 920px) 100vw, 45vw"
               priority
-          fetchPriority="high"
+              fetchPriority="high"
             />
           </div>
           <div className={styles.heroInset}>
@@ -53,10 +53,10 @@ export default function Hero() {
         </div>
       </section>
       <ul className={styles.facts}>
-        <li>Novostavba penzionu</li>
+        <li>Ve vinařské obci Pavlov</li>
         <li>Pod Pálavou</li>
         <li>Nad Mušovskými jezery</li>
-        <li>8 km od Mikulova</li>
+        <li>Na cyklistické stezce</li>
       </ul>
     </>
   )
