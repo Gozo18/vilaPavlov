@@ -1,6 +1,6 @@
 import type { AppProps } from "next/app";
 import Script from "next/script";
-import { serif, sans, script } from "../lib/fonts";
+import { serif, sans } from "../lib/fonts";
 import "../styles/globals.scss";
 
 function MyApp({ Component, pageProps }: AppProps) {
@@ -19,7 +19,6 @@ function MyApp({ Component, pageProps }: AppProps) {
         :root {
           --font-serif: ${serif.style.fontFamily};
           --font-sans: ${sans.style.fontFamily};
-          --font-script: ${script.style.fontFamily};
         }
       `}</style>
       <Component {...pageProps} />

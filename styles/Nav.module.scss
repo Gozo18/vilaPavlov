@@ -25,10 +25,8 @@
 }
 
 .logo {
+  display: inline-flex;
   margin-right: auto;
-  font-family: $script;
-  font-size: 1.6rem;
-  line-height: 1;
 }
 
 .links {

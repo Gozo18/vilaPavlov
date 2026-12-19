@@ -6,11 +6,6 @@
   max-width: $wrap;
 }
 
-.script {
-  font-family: $script;
-  font-weight: 400;
-}
-
 .eyebrow,
 .eyebrowLight {
   margin: 0 0 0.8rem;
@@ -18,11 +13,11 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: $terra-dark;
+  color: $bronze;
 }
 
 .eyebrowLight {
-  color: #e8b79e;
+  color: $gold;
 }
 
 .btnPrimary,
@@ -82,16 +77,18 @@
     padding-top: 6rem;
   }
 
+  .heroLogo {
+    margin-bottom: 0.9rem;
+
+    > span {
+      color: $bronze;
+    }
+  }
+
   h1 {
     margin-bottom: 1.2rem;
     font-size: clamp(2.4rem, 5.4vw, 4rem);
 
-    .script {
-      display: block;
-      margin-bottom: 0.6rem;
-      font-size: 0.55em;
-      color: $terra;
-    }
   }
 }
 
@@ -150,7 +147,7 @@
   margin: 0;
   padding: 1.1rem 1.25rem;
   list-style: none;
-  background-color: $vine-dark;
+  background-color: $ink;
   color: $cream;
   font-size: 0.85rem;
   font-weight: 600;
@@ -160,7 +157,7 @@
   li::before {
     content: "✦";
     margin-right: 0.7rem;
-    color: #e8b79e;
+    color: $gold;
   }
 }
 
@@ -287,7 +284,7 @@
   font-family: $serif;
   font-size: 1.7rem;
   font-weight: 700;
-  color: #e8b79e;
+  color: $gold;
 
   span {
     font-family: $sans;
@@ -310,15 +307,16 @@
   }
 
   strong {
-    color: $terra;
+    color: $bronze;
     font-weight: 700;
   }
 }
 
+
 .kidsIcon {
   display: flex;
   flex: none;
-  color: $terra;
+  color: $bronze;
   font-size: 1.1rem;
 }
 
@@ -365,7 +363,7 @@
     height: 3.4rem;
     background-color: $white;
     border-radius: 50%;
-    color: $terra;
+    color: $bronze;
     font-size: 1.5rem;
     box-shadow: 0 6px 14px -8px rgba($ink, 0.4);
   }
@@ -381,45 +379,67 @@
 
 /* VÝHLED */
 .view {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  min-height: 80vh;
-  padding: 4rem 1.25rem 4.5rem;
-  color: $white;
-  text-align: center;
+  padding: 5.5rem 0;
+  background-color: $sand;
 }
 
-.viewShade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba($ink, 0) 0%,
-    rgba($ink, 0) 35%,
-    rgba($ink, 0.7) 100%
-  );
+.viewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+
+  @media (max-width: $md) {
+    grid-template-columns: 1fr;
+  }
 }
 
-.view blockquote {
-  position: relative;
-  margin: 0;
-  max-width: 44rem;
-  font-family: $serif;
-  font-size: clamp(2rem, 5vw, 3.6rem);
-  font-weight: 600;
-  line-height: 1.15;
-  text-shadow: 0 2px 18px rgba($ink, 0.55);
+.viewText {
+  .eyebrow {
+    margin-bottom: 1rem;
+  }
 
-  cite {
-    display: block;
-    margin-top: 1.2rem;
-    font-family: $sans;
-    font-size: 1.05rem;
-    font-style: normal;
-    font-weight: 500;
-    opacity: 0.9;
+  blockquote {
+    margin: 0;
+    font-family: $serif;
+    font-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: $ink;
+
+    em {
+      color: $bronze;
+      font-style: italic;
+    }
+  }
+
+  .btnPrimary {
+    margin-top: 1.8rem;
+  }
+
+  @media (max-width: $md) {
+    order: 2;
+  }
+}
+
+.viewLead {
+  margin: 1.2rem 0 0;
+  max-width: 26rem;
+  font-size: 1.1rem;
+  color: $ink-soft;
+}
+
+.viewPhoto {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 220px 24px 24px 24px;
+  box-shadow: 0 30px 60px -30px rgba($ink, 0.5);
+
+  @media (max-width: $md) {
+    order: 1;
+    aspect-ratio: 4 / 3;
+    border-radius: 140px 20px 20px 20px;
   }
 }
 
@@ -582,7 +602,7 @@
 /* AKCE */
 .events {
   padding: 5.5rem 0;
-  background-color: $vine-dark;
+  background-color: $ink;
   color: $cream;
 }
 
@@ -679,7 +699,7 @@
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #e8b79e;
+  color: $gold;
 }
 
 /* KONTAKT */
@@ -721,7 +741,7 @@
 
   svg {
     flex: none;
-    color: $terra;
+    color: $bronze;
   }
 }
 
@@ -735,8 +755,7 @@
   color: rgba($cream, 0.8);
   font-size: 0.85rem;
 
-  .script {
-    font-size: 1.6rem;
-    color: $cream;
+  .footerLogo {
+    margin-bottom: 0.6rem;
   }
 }

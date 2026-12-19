@@ -1,0 +1,93 @@
+@import "./variables.scss";
+
+// Barvy z návrhu loga
+$logo-ink: $ink;
+$logo-bronze: $bronze;
+$logo-cream: #f7f4ee;
+$logo-gold: $gold;
+
+.logo {
+  --mark: 50px;
+  --name: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  line-height: 1;
+  font-family: Georgia, "Times New Roman", serif;
+  color: $logo-ink;
+  white-space: nowrap;
+
+  &.sm {
+    --mark: 34px;
+    --name: 0.9rem;
+  }
+
+  &.lg {
+    --mark: 86px;
+    --name: 1.5rem;
+  }
+
+  &.light {
+    color: $logo-cream;
+  }
+}
+
+.mark {
+  width: auto;
+  height: var(--mark);
+  flex-shrink: 0;
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+
+.name {
+  font-size: var(--name);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: max(calc(var(--name) * 0.5), 0.64rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: $logo-bronze;
+
+  .light & {
+    color: $logo-gold;
+  }
+}
+
+.stacked {
+  flex-direction: column;
+  gap: 0.9rem;
+
+  .words {
+    align-items: center;
+    gap: 0.7em;
+  }
+
+  .mark {
+    height: calc(var(--mark) * 1.7);
+  }
+
+  .name {
+    font-size: calc(var(--name) * 1.6);
+  }
+}
+
+.rule {
+  display: block;
+  width: 2.6em;
+  height: 2px;
+  background: $logo-bronze;
+
+  .light & {
+    background: $logo-gold;
+  }
+}

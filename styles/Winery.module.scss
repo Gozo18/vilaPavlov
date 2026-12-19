@@ -2,8 +2,8 @@
 
 $iris-cream: $cream;
 $iris-ink: $ink;
-$iris-purple: $terra-dark;
-$iris-gold: #e8b79e;
+$iris-purple: $bronze;
+$iris-gold: $gold;
 
 .winery {
   position: relative;
@@ -183,129 +183,142 @@ $iris-gold: #e8b79e;
 /* tmavý pruh */
 .buy {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.4fr);
-  align-items: center;
-  gap: 4vw;
-  padding: 2.8rem max(1.25rem, calc((100% - #{$wrap}) / 2 + 1.25rem));
-  background: $vine-dark;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3.5rem max(1.25rem, calc((100% - #{$wrap}) / 2 + 1.25rem)) 3.8rem;
+  background: $ink;
   color: $iris-cream;
   border-top: 0;
 
   .label {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.6rem;
     color: $iris-gold;
   }
 
   @media (max-width: 799px) {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-    padding: 1.6rem 1.25rem 1.8rem;
-
-    .label {
-      display: none;
-    }
+    gap: 1.4rem;
+    padding: 2.4rem 1.25rem 2.6rem;
   }
+}
+
+.buyHead {
+  max-width: 34rem;
 }
 
 .buyHead h2 {
   margin: 0;
   font-family: $serif;
   font-weight: 600;
-  font-size: clamp(1.8rem, 1rem + 1.8vw, 2.6rem);
+  font-size: clamp(2rem, 1.2rem + 2vw, 3rem);
   line-height: 1.05;
   color: $iris-cream;
 
-  @media (max-width: 799px) {
-    font-size: 1.6rem;
-  }
-
   em {
-    display: block;
     color: $iris-gold;
     font-style: italic;
-
-    @media (max-width: 799px) {
-      display: inline;
-    }
   }
+}
+
+.buyLead {
+  margin: 0.8rem 0 0;
+  color: rgba($iris-cream, 0.75);
+  font-size: 1.02rem;
 }
 
 .items {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 
-  li {
-    padding-left: clamp(1rem, 2vw, 2rem);
-    border-left: 1px solid rgba($white, 0.25);
-  }
-
-  a,
-  div {
+  a {
     display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+    align-items: center;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid rgba($iris-gold, 0.28);
+    border-radius: 18px;
+    background: rgba($white, 0.05);
     color: inherit;
-  }
+    transition: transform 0.25s ease, background-color 0.25s ease,
+      border-color 0.25s ease;
 
-  a:hover .itemValue {
-    color: $iris-gold;
-  }
+    &:hover {
+      transform: translateY(-3px);
+      border-color: $iris-gold;
+      background: rgba($white, 0.09);
 
-  @media (max-width: 799px) {
-    grid-template-columns: 1fr;
+      .itemIcon {
+        background: $iris-cream;
+      }
 
-    li {
-      padding: 0.4rem 0;
-      border-left: 0;
-      border-top: 1px solid rgba($white, 0.2);
+      .itemHint {
+        color: $iris-gold;
+      }
     }
+  }
 
-    a,
-    div {
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.1rem 0.8rem;
+  @media (max-width: 1060px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 599px) {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a:hover {
+      transform: none;
     }
   }
 }
 
+.itemIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: $iris-gold;
+  color: $ink;
+  font-size: 1.05rem;
+  transition: background-color 0.25s ease;
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
 .itemLabel {
   font-family: $sans;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: $iris-gold;
-
-  @media (max-width: 799px) {
-    flex: 0 0 100%;
-    font-size: 0.58rem;
-  }
 }
 
 .itemValue {
   font-family: $serif;
   font-weight: 600;
-  font-size: clamp(1.3rem, 0.9rem + 0.8vw, 1.8rem);
+  font-size: 1.3rem;
   line-height: 1.15;
-
-  @media (max-width: 799px) {
-    font-size: 1.1rem;
-  }
+  overflow-wrap: anywhere;
 }
 
-.itemSub {
+.itemHint {
   font-family: $sans;
-  font-size: 0.85rem;
-  color: rgba($iris-cream, 0.7);
-
-  @media (max-width: 799px) {
-    font-size: 0.8rem;
-  }
+  font-size: 0.8rem;
+  color: rgba($iris-cream, 0.65);
+  transition: color 0.25s ease;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { FaBars, FaTimes } from "react-icons/fa"
+import Logo from "./Logo"
 import styles from "../styles/Nav.module.scss"
 
 const links = [
@@ -35,7 +36,7 @@ export default function Nav() {
     >
       <div className={styles.bar}>
         <a href="#top" className={styles.logo} onClick={() => setOpen(false)}>
-          vilaPavlov
+          <Logo size="md" tagline />
         </a>
 
         <nav

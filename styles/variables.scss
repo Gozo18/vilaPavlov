@@ -1,14 +1,15 @@
-$ink: #1f2a2e;
-$ink-soft: #4a575b;
+$ink: #2b241d; // teplá černá z loga
+$ink-soft: #5a4e44;
 $cream: #faf6ef;
 $sand: #f1e9db;
 $white: #fff;
 $border: #e6dccb;
+// Role barev: bronz = značka (nápisy, ikony), terakota = akce (tlačítka, odkazy),
+// zlatá = akcent na tmavém pozadí.
+$bronze: #8a5a3a;
+$gold: #cbb190;
 $terra: #b9532c;
 $terra-dark: #9a4220;
-$vine: #3f5a34;
-$vine-dark: #2b3f25;
-$lake: #2f5d7c;
 $success: #2e7d32;
 $error: #a50101;
 
@@ -20,5 +21,4 @@ $md: 920px;
 $wrap: 1160px;
 
 $serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-$script: var(--font-script), "Kaushan Script", cursive;
 $sans: var(--font-sans), "Quicksand", sans-serif;

@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Logo from "../Logo"
 import styles from "../../styles/Home.module.scss"
 
 export default function Hero() {
@@ -7,9 +8,11 @@ export default function Hero() {
       <section className={styles.hero} id="top">
         <div className={styles.heroText}>
           <p className={styles.eyebrow}>Penzion pod Pálavou</p>
+          <div className={styles.heroLogo} aria-hidden="true">
+            <Logo variant="text" size="lg" />
+          </div>
           <h1>
-            <span className={styles.script}>vilaPavlov</span>
-            <span className="sr-only">: </span>
+            <span className="sr-only">Vila Pavlov: </span>
             Ubytování uprostřed vinic, s výhledem na hrad
           </h1>
           <p className={styles.lead}>
