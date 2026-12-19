@@ -15,19 +15,6 @@ function MyApp({ Component, pageProps }: AppProps) {
         })(window,document,'script','dataLayer','GTM-KWFWTMK4');
       `}
       </Script>
-      <Script
-        id='gtag-src'
-        src='https://www.googletagmanager.com/gtag/js?id=G-YVNCKZL7K6'
-        strategy='afterInteractive'
-      />
-      <Script id='gtag' strategy='afterInteractive'>
-        {`
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-YVNCKZL7K6', { page_path: window.location.pathname });
-      `}
-      </Script>
       <style jsx global>{`
         :root {
           --font-serif: ${serif.style.fontFamily};
