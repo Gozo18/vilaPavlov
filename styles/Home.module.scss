@@ -290,7 +290,7 @@
   color: #e8b79e;
 
   span {
-    font-family: "Quicksand", sans-serif;
+    font-family: $sans;
     font-size: 0.8rem;
     font-weight: 500;
     color: rgba($white, 0.8);
@@ -415,7 +415,7 @@
   cite {
     display: block;
     margin-top: 1.2rem;
-    font-family: "Quicksand", sans-serif;
+    font-family: $sans;
     font-size: 1.05rem;
     font-style: normal;
     font-weight: 500;

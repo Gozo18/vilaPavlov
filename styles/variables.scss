@@ -19,5 +19,6 @@ $bg: $cream;
 $md: 920px;
 $wrap: 1160px;
 
-$serif: "Cormorant Garamond", Georgia, serif;
-$script: "Kaushan Script", cursive;
+$serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
+$script: var(--font-script), "Kaushan Script", cursive;
+$sans: var(--font-sans), "Quicksand", sans-serif;

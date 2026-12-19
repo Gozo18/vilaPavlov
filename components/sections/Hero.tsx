@@ -36,6 +36,7 @@ export default function Hero() {
               alt="Pohled na obec Pavlov, Mušovská jezera a vinice pod Pálavou"
               sizes="(max-width: 920px) 100vw, 45vw"
               priority
+          fetchPriority="high"
             />
           </div>
           <div className={styles.heroInset}>

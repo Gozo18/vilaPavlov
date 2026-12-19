@@ -10,17 +10,8 @@ class MyDocument extends Document {
     return (
       <Html lang='cs'>
         <Head>
-          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://consent.cookiebot.com" />
           <link rel="preconnect" href="https://consentcdn.cookiebot.com" />
-          <link
-            rel="preconnect"
-            href="https://fonts.gstatic.com"
-            crossOrigin="anonymous"
-          />
-          <link
-            rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Quicksand:wght@500;600&family=Kaushan+Script&display=swap"
-          />
           <script
             type='application/ld+json'
             dangerouslySetInnerHTML={{

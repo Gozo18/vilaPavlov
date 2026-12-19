@@ -1,5 +1,6 @@
 import type { AppProps } from "next/app";
 import Script from "next/script";
+import { serif, sans, script } from "../lib/fonts";
 import "../styles/globals.scss";
 
 function MyApp({ Component, pageProps }: AppProps) {
@@ -27,6 +28,13 @@ function MyApp({ Component, pageProps }: AppProps) {
         gtag('config', 'G-YVNCKZL7K6', { page_path: window.location.pathname });
       `}
       </Script>
+      <style jsx global>{`
+        :root {
+          --font-serif: ${serif.style.fontFamily};
+          --font-sans: ${sans.style.fontFamily};
+          --font-script: ${script.style.fontFamily};
+        }
+      `}</style>
       <Component {...pageProps} />
     </>
   );
