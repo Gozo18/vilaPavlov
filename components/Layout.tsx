@@ -1,18 +1,28 @@
+import type { ReactNode } from "react"
 import Head from "next/head"
 import { useRouter } from "next/router"
-import Header from "./Header"
+import Nav from "./Nav"
 import CtaButtons from "./CtaButtons"
 
 const SITE_URL = "https://www.vilapavlov.cz"
 
+type LayoutProps = {
+  title?: string
+  keywords?: string
+  description?: string
+  ogImage?: string
+  ogImageAlt?: string
+  children: ReactNode
+}
+
 export default function Layout({
-  title,
-  keywords,
-  description,
-  ogImage,
-  ogImageAlt,
+  title = "Ubytování Pavlov – penzion pod Pálavou | vilaPavlov",
+  keywords = "ubytování Pavlov, ubytování pod Pálavou, penzion Pavlov, ubytovani Pavlov",
+  description = "Vila Pavlov Vám nabízí ubytování v penzionu v malebné vesnici Pavlov s výraznou vinařskou tradicí.",
+  ogImage = "/image0.jpg",
+  ogImageAlt = "Pohled na obec Pavlov, Mušovská jezera a vinice pod Pálavou",
   children,
-}) {
+}: LayoutProps) {
   const { asPath } = useRouter()
   // canonical podle aktuální cesty, bez query a hash
   const path = asPath.split("#")[0].split("?")[0]
@@ -45,19 +55,14 @@ export default function Layout({
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
       </Head>
+      <a href="#main" className="skip-link">
+        Přeskočit na obsah
+      </a>
+      <Nav />
+      <main id="main" tabIndex={-1}>
+        {children}
+      </main>
       <CtaButtons />
-      <Header />
-      <main>{children}</main>
     </>
   )
-}
-
-Layout.defaultProps = {
-  title: "Ubytování Pavlov – penzion pod Pálavou | vilaPavlov",
-  description:
-    "Vila Pavlov Vám nabízí ubytování v penzionu v malebné vesnici Pavlov s výraznou vinařskou tradicí.",
-  keywords:
-    "ubytování Pavlov, ubytování pod Pálavou, penzion Pavlov, ubytovani Pavlov",
-  ogImage: "/image0.jpg",
-  ogImageAlt: "Pohled na obec Pavlov, Mušovská jezera a vinice pod Pálavou",
 }

@@ -2,7 +2,7 @@ import Link from "next/link"
 import { FaPhone, FaEnvelope } from "react-icons/fa"
 import styles from "../styles/CtaButtons.module.scss"
 
-const track = (event) => {
+const track = (event: string) => {
   if (typeof window !== "undefined" && window.dataLayer) {
     window.dataLayer.push({ event })
   }
@@ -20,14 +20,13 @@ export default function CtaButtons() {
         <FaPhone />
         <span>602 172 230</span>
       </a>
-      <Link href="/ubytovani#contact">
-        <a
-          className={`${styles.btn} ${styles.inquiry}`}
-          onClick={() => track("cta_inquiry_click")}
-        >
-          <FaEnvelope />
-          <span>Poptat</span>
-        </a>
+      <Link
+        href="/#kontakt"
+        className={`${styles.btn} ${styles.inquiry}`}
+        onClick={() => track("cta_inquiry_click")}
+      >
+        <FaEnvelope />
+        <span>Poptat</span>
       </Link>
     </div>
   )

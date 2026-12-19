@@ -1,8 +1,9 @@
+import type { NextApiRequest, NextApiResponse } from "next"
 import { Resend } from "resend"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
-const escapeHtml = (s) =>
+const escapeHtml = (s: unknown) =>
   String(s)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -14,10 +15,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const LINK_RE = /https?:\/\/|www\./gi
 
 // Jednoduchý limit na IP (v paměti; na serverless je to jen částečná ochrana)
-const hits = new Map()
+const hits = new Map<string, number[]>()
 const WINDOW_MS = 10 * 60 * 1000
 const MAX_HITS = 3
-function rateLimited(ip) {
+function rateLimited(ip: string) {
   const now = Date.now()
   const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS)
   recent.push(now)
@@ -25,7 +26,10 @@ function rateLimited(ip) {
   return recent.length > MAX_HITS
 }
 
-export default async function handler(req, res) {
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse
+) {
   if (req.method !== "POST") {
     return res.status(405).json({ message: "Method not allowed" })
   }
@@ -60,8 +64,11 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true })
     }
 
+    const forwarded = req.headers["x-forwarded-for"]
     const ip =
-      (req.headers["x-forwarded-for"] || "").split(",")[0].trim() ||
+      (Array.isArray(forwarded) ? forwarded[0] : forwarded || "")
+        .split(",")[0]
+        .trim() ||
       req.socket?.remoteAddress ||
       "unknown"
     if (rateLimited(ip)) {
@@ -109,6 +116,9 @@ export default async function handler(req, res) {
     return res.status(200).json({ success: true, data })
   } catch (error) {
     console.error("Resend API error:", error)
-    return res.status(500).json({ success: false, error: error.message })
+    return res.status(500).json({
+      success: false,
+      error: error instanceof Error ? error.message : "Unknown error",
+    })
   }
 }

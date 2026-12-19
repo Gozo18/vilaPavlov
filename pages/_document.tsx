@@ -1,7 +1,7 @@
-import Document, { Html, Head, Main, NextScript } from "next/document";
+import Document, { DocumentContext, Html, Head, Main, NextScript } from "next/document";
 
 class MyDocument extends Document {
-  static async getInitialProps(ctx) {
+  static async getInitialProps(ctx: DocumentContext) {
     const initialProps = await Document.getInitialProps(ctx);
     return { ...initialProps };
   }
@@ -10,20 +10,16 @@ class MyDocument extends Document {
     return (
       <Html lang='cs'>
         <Head>
-          <script
-            async
-            src='https://www.googletagmanager.com/gtag/js?id=G-YVNCKZL7K6'
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://consentcdn.cookiebot.com" />
+          <link
+            rel="preconnect"
+            href="https://fonts.gstatic.com"
+            crossOrigin="anonymous"
           />
-
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-YVNCKZL7K6', { page_path: window.location.pathname });
-            `,
-            }}
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Quicksand:wght@500;600&family=Kaushan+Script&display=swap"
           />
           <script
             type='application/ld+json'
