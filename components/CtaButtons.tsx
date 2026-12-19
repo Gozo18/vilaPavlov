@@ -18,7 +18,7 @@ export default function CtaButtons() {
         onClick={() => track("cta_phone_click")}
       >
         <FaPhone />
-        <span>602 172 230</span>
+        <span>+420 602 172 230</span>
       </a>
       <Link
         href="/#kontakt"
