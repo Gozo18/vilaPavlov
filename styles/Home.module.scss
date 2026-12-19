@@ -722,7 +722,7 @@
 .address {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.2rem;
   margin-top: 2rem;
   font-style: normal;
   font-size: 1.1rem;
@@ -733,6 +733,10 @@
     display: flex;
     align-items: center;
     gap: 0.8rem;
+  }
+
+  a {
+    min-height: 44px;
   }
 
   a:hover {

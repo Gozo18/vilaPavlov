@@ -21,7 +21,7 @@ export const contact = {
     { label: "+420 723 284 232", href: "tel:+420723284232" },
   ],
   email: "info@vilapavlov.cz",
-  address: "Vila Pavlov, Zahradní 287, Pavlov 692 01",
+  address: "Vila Pavlov, Zahradní 287, Pavlov 692\u00a001",
 }
 
 export const rooms = [
