@@ -1,7 +1,23 @@
 import Head from "next/head"
+import { useRouter } from "next/router"
 import Header from "./Header"
 
-export default function Layout({ title, keywords, description, children }) {
+const SITE_URL = "https://www.vilapavlov.cz"
+
+export default function Layout({
+  title,
+  keywords,
+  description,
+  ogImage,
+  ogImageAlt,
+  children,
+}) {
+  const { asPath } = useRouter()
+  // canonical podle aktuální cesty, bez query a hash
+  const path = asPath.split("#")[0].split("?")[0]
+  const canonical = `${SITE_URL}${path === "/" ? "" : path}`
+  const image = `${SITE_URL}${ogImage}`
+
   return (
     <>
       <Head>
@@ -10,11 +26,23 @@ export default function Layout({ title, keywords, description, children }) {
         <meta name="keywords" lang="cs" content={keywords}></meta>
         <meta httpEquiv="content-language" content="cs"></meta>
         <link rel="icon" href="/favicon.ico" />
-        <link
-          rel="canonical"
-          href="https://www.vilapavlov.cz"
-          key="canonical"
-        />
+        <link rel="canonical" href={canonical} key="canonical" />
+
+        {/* Open Graph */}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="vilaPavlov" />
+        <meta property="og:locale" content="cs_CZ" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:alt" content={ogImageAlt} />
+
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
       </Head>
       <Header />
       <main>{children}</main>
@@ -23,9 +51,11 @@ export default function Layout({ title, keywords, description, children }) {
 }
 
 Layout.defaultProps = {
-  title: "ubytování Pavlov | vilaPavlov",
+  title: "Ubytování Pavlov – penzion pod Pálavou | vilaPavlov",
   description:
     "Vila Pavlov Vám nabízí ubytování v penzionu v malebné vesnici Pavlov s výraznou vinařskou tradicí.",
   keywords:
     "ubytování Pavlov, ubytování pod Pálavou, penzion Pavlov, ubytovani Pavlov",
+  ogImage: "/image0.jpg",
+  ogImageAlt: "Pohled na obec Pavlov, Mušovská jezera a vinice pod Pálavou",
 }
