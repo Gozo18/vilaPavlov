@@ -36,7 +36,9 @@ export default function Layout({
         <meta name="description" content={description} />
         <meta name="keywords" lang="cs" content={keywords}></meta>
         <meta httpEquiv="content-language" content="cs"></meta>
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="canonical" href={canonical} key="canonical" />
 
         {/* Open Graph */}
