@@ -339,6 +339,7 @@
     overflow-x: auto;
     padding-bottom: 1rem;
     scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.25rem;
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
@@ -377,8 +378,13 @@
   }
 
   @media (max-width: $md) {
-    flex: 0 0 min(78vw, 320px);
+    flex: 0 0 min(70vw, 290px);
     scroll-snap-align: start;
+
+    // Poslední karta nesmí lepit na pravý okraj displeje
+    &:last-child {
+      margin-right: 1.25rem;
+    }
   }
 }
 
