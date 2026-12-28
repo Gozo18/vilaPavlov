@@ -4,12 +4,6 @@ import Footer from "../components/sections/Footer"
 import { contact, provider } from "../data/content"
 import styles from "../styles/Home.module.scss"
 
-declare global {
-  interface Window {
-    Cookiebot?: { renew: () => void }
-  }
-}
-
 export default function PrivacyPage() {
   return (
     <>
