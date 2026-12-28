@@ -78,6 +78,17 @@
   }
 }
 
+.note {
+  margin: 0.8rem 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: $ink-soft;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
 .formLine {
   margin-bottom: 1.1rem;
 }

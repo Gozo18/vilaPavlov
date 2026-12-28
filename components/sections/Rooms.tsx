@@ -18,13 +18,16 @@ export default function Rooms() {
               <h3>{r.name}</h3>
               <p>{r.desc}</p>
               <div className={styles.cardPrice}>
-                od {r.price} <span>Kč / noc</span>
+                od {r.price} <span>Kč / apartmán a noc</span>
               </div>
             </div>
           </article>
         ))}
       </div>
       <div className={styles.wrap}>
+        <p className={styles.priceNote}>
+          Ceny jsou za celý apartmán a noc a už zahrnují místní poplatek z pobytu.
+        </p>
         <div className={styles.kids}>
           <span className={styles.kidsIcon}>
             <FaChild />

@@ -1,4 +1,8 @@
 import Document, { DocumentContext, Html, Head, Main, NextScript } from "next/document";
+import { rooms } from "../data/content";
+
+const roomPrices = rooms.map((r) => Number(r.price.replace(/\s/g, "")));
+const priceRange = `${Math.min(...roomPrices)}–${Math.max(...roomPrices)} Kč`;
 
 class MyDocument extends Document {
   static async getInitialProps(ctx: DocumentContext) {
@@ -37,10 +41,10 @@ class MyDocument extends Document {
             dangerouslySetInnerHTML={{
               __html: JSON.stringify({
                 "@context": "https://schema.org",
-                "@type": "Hotel",
+                "@type": "LodgingBusiness",
                 name: "vila Pavlov",
                 description:
-                  "Skoukromé ubytování ve vinařské obci Pavlov na úbočí Pálavských vrchů a nad Mušovskými jezery.",
+                  "Soukromé ubytování ve vinařské obci Pavlov na úbočí Pálavských vrchů a nad Mušovskými jezery.",
                 address: {
                   "@type": "PostalAddress",
                   addressCountry: "CZ",
@@ -54,11 +58,7 @@ class MyDocument extends Document {
                   "https://www.vilapavlov.cz/_next/image?url=%2Fimage0.jpg&w=1920&q=75",
                 image:
                   "https://www.vilapavlov.cz/_next/image?url=%2Fimage0.jpg&w=1920&q=75",
-                starRating: {
-                  "@type": "Rating",
-                  ratingValue: "3",
-                },
-                priceRange: "1.700,- Kč - 1.900,- Kč",
+                priceRange,
               }),
             }}
           />
@@ -72,12 +72,6 @@ class MyDocument extends Document {
           />
         </Head>
         <body>
-          <noscript
-            dangerouslySetInnerHTML={{
-              __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KWFWTMK4" height="0" width="0" style="display: none; visibility: hidden;" />`,
-            }}
-          />
-
           <Main />
           <NextScript />
         </body>

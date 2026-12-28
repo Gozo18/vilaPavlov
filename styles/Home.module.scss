@@ -889,4 +889,59 @@
   .footerLogo {
     margin-bottom: 0.6rem;
   }
+
+  .legal {
+    max-width: 40rem;
+    margin-top: 1rem;
+    text-align: center;
+
+    p {
+      margin: 0 0 0.6rem;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+  }
+}
+
+.priceNote {
+  margin: 0 0 1.2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: $ink-soft;
+}
+
+/* Právní stránky */
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  overflow-wrap: break-word;
+
+  h1 {
+    margin: 2rem 0 1.5rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  h2 {
+    margin: 2.2rem 0 0.8rem;
+    font-size: 1.6rem;
+  }
+
+  a {
+    color: $terra;
+    text-decoration: underline;
+  }
+
+  button {
+    padding: 0.7rem 1.4rem;
+    border: 2px solid $ink;
+    border-radius: 999px;
+    background: none;
+    color: $ink;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
 }

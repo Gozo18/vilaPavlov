@@ -24,6 +24,14 @@ export const contact = {
   address: "Vila Pavlov, Zahradní 287, Pavlov 692\u00a001",
 }
 
+// Identifikace provozovatele – zobrazuje se v patičce a na stránce o osobních údajích.
+export const provider = {
+  name: "Irena Šilinková",
+  seat: "Podhradní 180, 692\u00a001 Pavlov",
+  ico: "04795016",
+  register: "Fyzická osoba zapsaná v živnostenském rejstříku",
+}
+
 export const rooms = [
   {
     name: "Jednolůžkový",

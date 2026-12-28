@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { useRef, useState, type FormEvent } from "react"
 import styles from "../styles/ContactForm.module.scss"
 
@@ -93,6 +94,11 @@ export default function ContactForm() {
         <button type="submit" disabled={loading}>
           {loading ? "Odesílám..." : "Odeslat"}
         </button>
+
+        <p className={styles.note}>
+          Údaje použijeme k vyřízení vašeho dotazu.{" "}
+          <Link href="/ochrana-osobnich-udaju">Jak zpracováváme osobní údaje</Link>
+        </p>
 
         {status && (
           <p className={styles.status} role="status">
