@@ -1,15 +1,15 @@
+import { useI18n } from "../../lib/i18n"
 import Image from "next/image"
 import styles from "../../styles/Home.module.scss"
 
 export default function Intro() {
+  const { t } = useI18n()
   return (
     <section className={styles.intro}>
       <div className={styles.wrap}>
-        <h2>Pálava, jezera a víno na jednom místě</h2>
+        <h2>{t.intro.title}</h2>
         <p>
-          Máme pro Vás připraveny apartmány a k nim velké spektrum vyžití. Od
-          vinařské turistiky, cyklistiky a vodních sportů až po přírodní krásy
-          okolních kopců.
+          {t.intro.text}
         </p>
       </div>
       <div className={styles.bottle}>
@@ -17,7 +17,8 @@ export default function Intro() {
           fill
           style={{ objectFit: "contain" }}
           src="/bottlePal.png"
-          alt="Pálava a obec Pavlov nad Mušovskými jezery v obrysu vinné láhve"
+          sizes="(max-width: 1100px) 92vw, 1000px"
+          alt={t.intro.bottleAlt}
         />
       </div>
     </section>

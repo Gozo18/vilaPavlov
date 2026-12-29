@@ -1,38 +1,31 @@
+import { useI18n } from "../lib/i18n"
 import { useState } from "react"
 import Image from "next/image"
 import Lightbox from "yet-another-react-lightbox"
 import "yet-another-react-lightbox/styles.css"
+import Captions from "yet-another-react-lightbox/plugins/captions"
+import "yet-another-react-lightbox/plugins/captions.css"
 import { FaExpand } from "react-icons/fa"
 import styles from "../styles/Gallery.module.scss"
 
-const photos = [
-  { src: "/image0.jpg", caption: "Pavlov a Mušovská jezera", big: true, alt: "Pohled na obec Pavlov, Mušovská jezera a vinice pod Pálavou" },
-  { src: "/image1.jpg", caption: "Penzion vilaPavlov", alt: "Penzion vilaPavlov v Pavlově – pohled zvenku" },
-  { src: "/image2.jpg", caption: "Dvoulůžkový apartmán", alt: "Dvoulůžkový apartmán s francouzským oknem a výhledem na střechy Pavlova" },
-  { src: "/image3.jpg", caption: "Podkrovní apartmán", alt: "Podkrovní apartmán s manželskou postelí a kuchyňským koutem" },
-  { src: "/image4.jpg", caption: "Koupelna", alt: "Koupelna se sprchovým koutem a umyvadlem" },
-  { src: "/image5.jpg", caption: "Manželská postel", alt: "Manželská postel v apartmánu s dřevěným čelem" },
-  { src: "/image6.jpg", caption: "Apartmán se dvěma lůžky", big: true, alt: "Apartmán se dvěma jednolůžky a jídelním stolem" },
-  { src: "/image7.jpg", caption: "Sprchový kout", alt: "Sprchový kout s obklady v koupelně apartmánu" },
-  { src: "/image8.jpg", caption: "Kuchyňský kout", alt: "Kuchyňský kout s dřezem, rychlovarnou konvicí a nádobím" },
-  { src: "/image9.jpg", caption: "Připraveno pro hosty", alt: "Manželská postel s ručníky v apartmánu" },
-  { src: "/image10.jpg", caption: "Kuchyňka a jídelní stůl", alt: "Apartmán s kuchyňským koutem, jídelním stolem a dvěma lůžky" },
-  { src: "/image11.jpg", caption: "Podkroví s kuchyňkou", big: true, alt: "Podkrovní apartmán s manželskou postelí, kuchyňkou a jídelním stolem" },
-  { src: "/image12.jpg", caption: "Panoramatické okno", alt: "Podkrovní apartmán s panoramatickým oknem a výhledem na Pavlov" },
-  { src: "/image13.jpg", caption: "Výhled na hrad", alt: "Jídelní stůl u okna s výhledem na Děvičky a zříceninu hradu nad Pavlovem" },
-  { src: "/image14.jpg", caption: "Pálava za oknem", alt: "Prosklená stěna apartmánu s výhledem na Pálavu a zříceninu hradu" },
-]
-
-const slides = photos.map((p) => ({
-  src: p.src,
-  alt: p.alt,
-  title: p.caption,
-  width: 1080,
-  height: 1080,
-}))
+// Popisky a alt texty jsou v locales/ ve stejném pořadí.
+const BIG = [0, 6, 11]
+const PHOTO_COUNT = 15
 
 export default function Gallery() {
+  const { t } = useI18n()
   const [index, setIndex] = useState(-1)
+  const photos = Array.from({ length: PHOTO_COUNT }, (_, i) => {
+    const [caption, alt] = t.gallery.photos[i]
+    return { src: `/image${i}.jpg`, caption, alt, big: BIG.includes(i) }
+  })
+  const slides = photos.map((p) => ({
+    src: p.src,
+    alt: p.alt,
+    title: p.caption,
+    width: 1080,
+    height: 1080,
+  }))
 
   return (
     <>
@@ -43,7 +36,7 @@ export default function Gallery() {
             key={p.src}
             className={`${styles.tile} ${p.big ? styles.big : ""}`}
             onClick={() => setIndex(i)}
-            aria-label={`Zvětšit fotku: ${p.caption}`}
+            aria-label={`${t.gallery.zoom}: ${p.caption}`}
           >
             <Image fill style={{ objectFit: "cover" }}
               src={p.src}
@@ -64,6 +57,7 @@ export default function Gallery() {
           index={index}
           slides={slides}
           open
+          plugins={[Captions]}
           close={() => setIndex(-1)}
         />
       )}

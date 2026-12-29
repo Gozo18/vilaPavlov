@@ -1,18 +1,21 @@
+import { useI18n } from "../lib/i18n"
 import { useEffect, useState } from "react"
 import { FaBars, FaTimes } from "react-icons/fa"
 import Logo from "./Logo"
+import LanguageSwitcher from "./LanguageSwitcher"
 import styles from "../styles/Nav.module.scss"
 
 const links = [
-  { href: "#apartmany", label: "Apartmány" },
-  { href: "#galerie", label: "Galerie" },
-  { href: "#okoli", label: "Okolí" },
-  { href: "#akce", label: "Akce" },
-  { href: "#iris", label: "Víno Iris" },
-  { href: "#kontakt", label: "Kontakt" },
-]
+  { href: "#apartmany", label: "rooms" },
+  { href: "#galerie", label: "gallery" },
+  { href: "#okoli", label: "area" },
+  { href: "#akce", label: "events" },
+  { href: "#iris", label: "winery" },
+  { href: "#kontakt", label: "contact" },
+] as const
 
 export default function Nav() {
+  const { t } = useI18n()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -42,23 +45,25 @@ export default function Nav() {
         <nav
           id="hlavni-menu"
           className={`${styles.links} ${open ? styles.open : ""}`}
-          aria-label="Hlavní navigace"
+          aria-label={t.nav.label}
         >
           {links.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-              {l.label}
+              {t.nav[l.label]}
             </a>
           ))}
-          </nav>
+        </nav>
+
+        <LanguageSwitcher />
 
         <a href="#kontakt" className={styles.cta} onClick={() => setOpen(false)}>
-          Poptat
+          {t.nav.inquire}
         </a>
 
         <button
           type="button"
           className={styles.burger}
-          aria-label={open ? "Zavřít menu" : "Otevřít menu"}
+          aria-label={open ? t.nav.close : t.nav.open}
           aria-expanded={open}
           aria-controls="hlavni-menu"
           onClick={() => setOpen(!open)}

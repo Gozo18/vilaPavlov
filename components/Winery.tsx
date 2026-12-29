@@ -1,42 +1,43 @@
 /* eslint-disable @next/next/no-img-element */
+import { useI18n } from "../lib/i18n"
 import Image from "next/image"
+import type { Dictionary } from "../locales/cs"
 import { FaMapMarkerAlt, FaGlobe, FaPhone, FaEnvelope } from "react-icons/fa"
 import styles from "../styles/Winery.module.scss"
 
-const tags = ["Degustace", "Káva", "Zmrzlina"]
-
-const items = [
+const getItems = (w: Dictionary["winery"]) => [
   {
     icon: <FaMapMarkerAlt />,
-    label: "Prodej ze sklepa",
+    label: w.cellar,
     value: "Podhradní 180, Pavlov",
-    hint: "Otevřít v mapě",
+    hint: w.openMap,
     href: "https://mapy.cz/zakladni?q=Podhradn%C3%AD%20180%2C%20Pavlov",
   },
   {
     icon: <FaGlobe />,
-    label: "Online",
+    label: w.online,
     value: "vinoiris.cz",
-    hint: "Navštívit web",
+    hint: w.visit,
     href: "https://vinoiris.cz",
   },
   {
     icon: <FaPhone />,
-    label: "Telefon",
+    label: w.phone,
     value: "+420 602 528 545",
-    hint: "Zavolat",
+    hint: w.call,
     href: "tel:+420602528545",
   },
   {
     icon: <FaEnvelope />,
-    label: "E-mail",
+    label: w.email,
     value: "info@vinoiris.cz",
-    hint: "Napsat zprávu",
+    hint: w.write,
     href: "mailto:info@vinoiris.cz",
   },
 ]
 
 export default function Winery() {
+  const { t } = useI18n()
   return (
     <section
       className={styles.winery}
@@ -55,7 +56,7 @@ export default function Winery() {
         </div>
         <div className={styles.intro}>
           <div className={styles.text}>
-            <p className={styles.label}>Malé vinařství · Pavlov</p>
+            <p className={styles.label}>{t.winery.eyebrow}</p>
             <img
               className={styles.wordmark}
               src="/iris/wordmark-2.svg"
@@ -67,13 +68,12 @@ export default function Winery() {
             />
             <span className={styles.rule} />
             <p className={styles.desc}>
-              Skvělá vína, káva a zmrzlina v našem vinařství s posezením cestou
-              na hrad.
+              {t.winery.desc}
             </p>
             <div className={styles.actions}>
               <div className={styles.tags}>
-                {tags.map((t) => (
-                  <span key={t}>{t}</span>
+                {t.winery.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
                 ))}
               </div>
               <a
@@ -83,7 +83,7 @@ export default function Winery() {
                 rel="noopener noreferrer"
               >
                 vinoiris.cz
-                <span className="sr-only"> (otevře se v novém okně)</span>
+                <span className="sr-only"> {t.common.newWindow}</span>
               </a>
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function Winery() {
           fill
           style={{ objectFit: "contain", objectPosition: "right center" }}
               src="/iris/iris.webp"
-              alt="Kosatec"
+              alt={t.winery.flowerAlt}
               sizes="(max-width: 799px) 45vw, 35vw"
             />
           </div>
@@ -101,16 +101,16 @@ export default function Winery() {
 
       <div className={styles.buy}>
         <div className={styles.buyHead}>
-          <p className={styles.label}>Pavlov · Pálava</p>
+          <p className={styles.label}>{t.winery.buyEyebrow}</p>
           <h2>
-            Kde koupíte <em>naše vína</em>
+            {t.winery.buyStart} <em>{t.winery.buyEm}</em>
           </h2>
           <p className={styles.buyLead}>
-            Zastavte se u nás ve sklepě, nebo se nám ozvěte.
+            {t.winery.buyLead}
           </p>
         </div>
         <ul className={styles.items}>
-          {items.map((it) => {
+          {getItems(t.winery).map((it) => {
             const external = it.href.startsWith("http")
             return (
               <li key={it.label}>
@@ -129,7 +129,7 @@ export default function Winery() {
                     <span className={styles.itemHint}>{it.hint}</span>
                   </span>
                   {external && (
-                    <span className="sr-only"> (otevře se v novém okně)</span>
+                    <span className="sr-only"> {t.common.newWindow}</span>
                   )}
                 </a>
               </li>

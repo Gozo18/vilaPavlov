@@ -18,6 +18,12 @@ const staticCache = "public, max-age=2592000, stale-while-revalidate=86400"
 
 module.exports = {
   reactStrictMode: true,
+  // čeština zůstává na původních adresách, ostatní jazyky mají /en, /de, /pl
+  i18n: {
+    locales: ["cs", "en", "de", "pl"],
+    defaultLocale: "cs",
+    localeDetection: false,
+  },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],

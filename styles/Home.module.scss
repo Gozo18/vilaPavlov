@@ -414,6 +414,8 @@
   color: $gold;
 
   span {
+    display: inline-block;
+    line-height: 1.3;
     font-family: $sans;
     font-size: 0.8rem;
     font-weight: 500;
@@ -439,6 +441,60 @@
   }
 }
 
+
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: $ink-soft;
+  font-size: 0.95rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  span {
+    display: flex;
+    color: $bronze;
+  }
+}
+
+.mapLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border: 2px solid $ink;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    &:hover {
+      background: $ink;
+      color: $cream;
+    }
+  }
+}
+
+.languages {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
 
 .kidsIcon {
   display: flex;

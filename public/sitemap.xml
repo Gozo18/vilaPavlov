@@ -1,16 +1,111 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!--  created with Free Online Sitemap Generator www.xml-sitemaps.com  -->
-<url>
-<loc>https://www.vilapavlov.cz/</loc>
-<lastmod>2023-07-12T09:34:19+00:00</lastmod>
-<priority>1.00</priority>
-</url>
-<url>
-<loc>https://www.vilapavlov.cz/ochrana-osobnich-udaju</loc>
-<priority>0.30</priority>
-</url>
-<url>
-<loc>https://www.vilapavlov.cz/podminky-ubytovani</loc>
-<priority>0.30</priority>
-</url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.vilapavlov.cz/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/en</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/de</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/pl</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/podminky-ubytovani</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl/podminky-ubytovani"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/en/podminky-ubytovani</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl/podminky-ubytovani"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/de/podminky-ubytovani</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl/podminky-ubytovani"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/pl/podminky-ubytovani</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de/podminky-ubytovani"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl/podminky-ubytovani"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/ochrana-osobnich-udaju</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl/ochrana-osobnich-udaju"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/en/ochrana-osobnich-udaju</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl/ochrana-osobnich-udaju"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/de/ochrana-osobnich-udaju</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl/ochrana-osobnich-udaju"/>
+  </url>
+  <url>
+    <loc>https://www.vilapavlov.cz/pl/ochrana-osobnich-udaju</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.3</priority>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.vilapavlov.cz/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.vilapavlov.cz/en/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.vilapavlov.cz/de/ochrana-osobnich-udaju"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.vilapavlov.cz/pl/ochrana-osobnich-udaju"/>
+  </url>
 </urlset>

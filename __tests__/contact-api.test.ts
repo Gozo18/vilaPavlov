@@ -27,12 +27,12 @@ const call = async ({ method = "POST", body = {}, ip }: CallOptions = {}) => {
   }
   const res = {
     statusCode: 0,
-    payload: null as { success?: boolean } | null,
+    payload: null as { success?: boolean; code?: string } | null,
     status(c: number) {
       this.statusCode = c
       return this
     },
-    json(p: { success?: boolean }) {
+    json(p: { success?: boolean; code?: string }) {
       this.payload = p
       return this
     },
@@ -47,7 +47,11 @@ const call = async ({ method = "POST", body = {}, ip }: CallOptions = {}) => {
 const valid = {
   name: "Jan Novák",
   email: "jan@example.cz",
-  subject: "Volný termín",
+  arrival: "2099-07-12",
+  departure: "2099-07-15",
+  guests: "2",
+  apartment: "double",
+  locale: "de",
   message: "Dobrý den, zajímá mě volný termín v srpnu.",
   website: "",
   elapsed: 10000,
@@ -85,10 +89,28 @@ describe("POST /api/contact", () => {
     expect(mockSend).not.toHaveBeenCalled()
   })
 
-  it("příliš rychlé odeslání neodešle nic", async () => {
+  it("příliš rychlé odeslání doručí označené jako možný spam", async () => {
     const res = await call({ body: { ...valid, elapsed: 500 } })
     expect(res.statusCode).toBe(200)
+    expect(mockSend.mock.calls[0][0].subject).toContain("[Možný spam]")
+  })
+
+  it("požadavek bez času vyplnění neodešle nic", async () => {
+    await call({ body: { ...valid, elapsed: undefined } })
     expect(mockSend).not.toHaveBeenCalled()
+  })
+
+  it("běžná zpráva není označena jako spam", async () => {
+    await call({ body: valid })
+    expect(mockSend.mock.calls[0][0].subject).not.toContain("spam")
+  })
+
+  it("krátký vzkaz bez termínu vrátí 400 s kódem důvodu", async () => {
+    const res = await call({
+      body: { ...valid, arrival: "", departure: "", message: "Volno?" },
+    })
+    expect(res.statusCode).toBe(400)
+    expect(res.payload?.code).toBe("message")
   })
 
   it("neplatný e-mail vrátí 400", async () => {
@@ -97,17 +119,46 @@ describe("POST /api/contact", () => {
     expect(mockSend).not.toHaveBeenCalled()
   })
 
-  it("předmět s novým řádkem vrátí 400 (header injection)", async () => {
-    const res = await call({ body: { ...valid, subject: "a\nBcc: x@y.cz" } })
-    expect(res.statusCode).toBe(400)
+  it("předmět sestaví z termínu a doplní údaje do e-mailu", async () => {
+    await call({ body: valid })
+    const mail = mockSend.mock.calls[0][0]
+    expect(mail.subject).toBe(
+      "[vilaPavlov] : Poptávka 12. 7. 2099 – 15. 7. 2099 (3 noci), 2 os."
+    )
+    expect(mail.html).toContain("Dvoulůžkový")
+    expect(mail.html).toContain("němčina")
   })
 
-  it("více odkazů ve zprávě (spam) neodešle nic", async () => {
+  it("jméno s novým řádkem se do předmětu nedostane", async () => {
+    await call({ body: { ...valid, arrival: "", departure: "", name: "a\nBcc: x@y.cz" } })
+    expect(mockSend.mock.calls[0][0].subject).not.toContain("\n")
+  })
+
+  it.each([
+    ["chybí odjezd", { departure: "" }, "dates"],
+    ["odjezd před příjezdem", { departure: "2099-07-11" }, "dates"],
+    ["neexistující datum", { arrival: "2099-02-30" }, "dates"],
+    ["příjezd v minulosti", { arrival: "2000-01-01" }, "past"],
+    ["nesmyslný počet osob", { guests: "99" }, "guests"],
+  ])("%s vrátí 400", async (_, change, code) => {
+    const res = await call({ body: { ...valid, ...change } })
+    expect(res.statusCode).toBe(400)
+    expect(res.payload?.code).toBe(code)
+    expect(mockSend).not.toHaveBeenCalled()
+  })
+
+  it("s termínem není vzkaz povinný", async () => {
+    const res = await call({ body: { ...valid, message: "" } })
+    expect(res.statusCode).toBe(200)
+    expect(mockSend).toHaveBeenCalledTimes(1)
+  })
+
+  it("více odkazů ve zprávě doručí označené jako možný spam", async () => {
     const res = await call({
       body: { ...valid, message: "http://a.cz a také http://b.cz tady" },
     })
     expect(res.statusCode).toBe(200)
-    expect(mockSend).not.toHaveBeenCalled()
+    expect(mockSend.mock.calls[0][0].subject).toContain("[Možný spam]")
   })
 
   it("čtvrtý požadavek ze stejné IP je omezen (429)", async () => {
@@ -115,6 +166,17 @@ describe("POST /api/contact", () => {
     for (let i = 0; i < 3; i++) await call({ body: valid, ip })
     const res = await call({ body: valid, ip })
     expect(res.statusCode).toBe(429)
+  })
+
+  it("chyba vrácená Resendem nehlásí úspěch ani neprozradí detail", async () => {
+    mockSend.mockResolvedValueOnce({
+      data: null,
+      error: { name: "application_error", message: "tajný detail" },
+    })
+    jest.spyOn(console, "error").mockImplementation(() => {})
+    const res = await call({ body: valid })
+    expect(res.statusCode).toBe(502)
+    expect(res.payload).toEqual({ success: false })
   })
 
   it("chyba Resendu vrátí 500", async () => {

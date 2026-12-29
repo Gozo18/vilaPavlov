@@ -82,6 +82,13 @@ section {
   }
 }
 
+// ikona nastavení cookies nesmí ležet na spodní liště
+@media (max-width: $md) {
+  #CookiebotWidget {
+    bottom: 4.6rem !important;
+  }
+}
+
 main:focus {
   outline: none;
 }

@@ -41,3 +41,48 @@
 .inquiry {
   background-color: $terra;
 }
+
+.short {
+  display: none;
+}
+
+// Na mobilu nízká spodní lišta místo plovoucích tlačítek
+@media (max-width: $md) {
+  .cta {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: rgba($cream, 0.97);
+    border-top: 1px solid $border;
+    transition: transform 0.25s ease, visibility 0.25s;
+
+    &.atForm {
+      transform: translateY(100%);
+      visibility: hidden;
+    }
+  }
+
+  .btn {
+    flex: 1;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 0.8rem;
+    box-shadow: none;
+
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  .number {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}

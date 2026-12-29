@@ -15,10 +15,13 @@
   }
 }
 
+// delší popisky v němčině a polštině potřebují menu sbalit dřív
+$navBreak: 1180px;
+
 .bar {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
   margin: 0 auto;
   padding: 0.9rem 1.25rem;
   max-width: $wrap;
@@ -27,6 +30,19 @@
 .logo {
   display: inline-flex;
   margin-right: auto;
+}
+
+// úzké telefony: vedle loga se musí vejít i přepínač jazyků
+@media (max-width: 380px) {
+  .bar {
+    gap: 0.5rem;
+    padding-inline: 0.8rem;
+  }
+
+  .logo > span {
+    --mark: 38px;
+    --name: 0.8rem;
+  }
 }
 
 .links {
@@ -58,7 +74,7 @@
     }
   }
 
-  @media (max-width: $md) {
+  @media (max-width: $navBreak) {
     position: absolute;
     top: 100%;
     left: 0;
@@ -102,6 +118,11 @@
   &:hover {
     background-color: $terra-dark;
   }
+
+  // na mobilu je "Poptat" ve spodní liště
+  @media (max-width: $md) {
+    display: none;
+  }
 }
 
 .burger {
@@ -113,7 +134,7 @@
   font-size: 1.4rem;
   cursor: pointer;
 
-  @media (max-width: $md) {
+  @media (max-width: $navBreak) {
     display: flex;
   }
 }

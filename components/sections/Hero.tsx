@@ -1,8 +1,10 @@
+import { useI18n } from "../../lib/i18n"
 import Image from "next/image"
 import { FaArrowRight } from "react-icons/fa"
 import styles from "../../styles/Home.module.scss"
 
 export default function Hero() {
+  const { t } = useI18n()
   return (
     <>
       <section className={styles.hero} id="top">
@@ -15,7 +17,7 @@ export default function Hero() {
             quality={90}
             sizes="100vw"
             src="/pavlov-jezero.jpg"
-            alt="Pohled na obec Pavlov pod Pálavou, zříceninu hradu a Mušovská jezera"
+            alt={t.hero.imageAlt}
           />
           <a href="#apartmany" className={styles.heroCard}>
               <span className={styles.heroCardPhoto}>
@@ -28,9 +30,9 @@ export default function Hero() {
                 />
               </span>
               <span className={styles.heroCardText}>
-                <strong>Apartmány s výhledem</strong>
+                <strong>{t.hero.cardTitle}</strong>
                 <span>
-                  Ceník a nabídka <FaArrowRight aria-hidden="true" />
+                  {t.hero.cardLink} <FaArrowRight aria-hidden="true" />
                 </span>
               </span>
             </a>
@@ -38,22 +40,20 @@ export default function Hero() {
 
         <div className={styles.heroInner}>
           <div className={styles.heroText}>
-            <p className={styles.heroEyebrow}>Vila Pavlov · Penzion pod Pálavou</p>
+            <p className={styles.heroEyebrow}>{t.hero.eyebrow}</p>
             <h1>
               <span className="sr-only">Vila Pavlov: </span>
-              Ubytování uprostřed vinic, s výhledem na <em>hrad</em>
+              {t.hero.titleStart} <em>{t.hero.titleEm}</em>
             </h1>
             <p className={styles.heroLead}>
-              Novostavba v malebném Pavlově, na úbočí Pálavských vrchů a nad
-              Mušovskými jezery. Apartmány pro 1–4 osoby a široké spektrum
-              vyžití hned za dveřmi.
+              {t.hero.lead}
             </p>
             <div className={styles.heroActions}>
               <a href="#kontakt" className={styles.btnPrimary}>
-                Poptat ubytování
+                {t.hero.inquire}
               </a>
               <a href="#apartmany" className={styles.btnOutline}>
-                Apartmány a ceník
+                {t.hero.prices}
               </a>
             </div>
           </div>
@@ -61,10 +61,9 @@ export default function Hero() {
         </div>
       </section>
       <ul className={styles.facts}>
-        <li>Ve vinařské obci Pavlov</li>
-        <li>Pod Pálavou</li>
-        <li>Nad Mušovskými jezery</li>
-        <li>Na cyklistické stezce</li>
+        {t.hero.facts.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
       </ul>
     </>
   )

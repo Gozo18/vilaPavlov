@@ -1,53 +1,35 @@
 import type { ReactNode } from "react"
 import Head from "next/head"
-import { useRouter } from "next/router"
 import Nav from "./Nav"
 import CtaButtons from "./CtaButtons"
+import SeoLinks from "./SeoLinks"
+import { SITE_URL, localeUrl, useI18n } from "../lib/i18n"
 
-const SITE_URL = "https://www.vilapavlov.cz"
+const ogLocales = { cs: "cs_CZ", en: "en_GB", de: "de_DE", pl: "pl_PL" }
 
-type LayoutProps = {
-  title?: string
-  keywords?: string
-  description?: string
-  ogImage?: string
-  ogImageAlt?: string
-  children: ReactNode
-}
-
-export default function Layout({
-  title = "Ubytování Pavlov – penzion pod Pálavou | vilaPavlov",
-  keywords = "ubytování Pavlov, ubytování pod Pálavou, penzion Pavlov, ubytovani Pavlov",
-  description = "Vila Pavlov Vám nabízí ubytování v penzionu v malebné vesnici Pavlov s výraznou vinařskou tradicí.",
-  ogImage = "/image0.jpg",
-  ogImageAlt = "Pohled na obec Pavlov, Mušovská jezera a vinice pod Pálavou",
-  children,
-}: LayoutProps) {
-  const { asPath } = useRouter()
-  // canonical podle aktuální cesty, bez query a hash
-  const path = asPath.split("#")[0].split("?")[0]
-  const canonical = `${SITE_URL}${path === "/" ? "" : path}`
-  const image = `${SITE_URL}${ogImage}`
+export default function Layout({ children }: { children: ReactNode }) {
+  const { locale, t } = useI18n()
+  const { title, description, keywords, ogImageAlt } = t.meta
+  const url = localeUrl(locale, "/")
+  const image = `${SITE_URL}/image1.jpg`
 
   return (
     <>
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" lang="cs" content={keywords}></meta>
-        <meta httpEquiv="content-language" content="cs"></meta>
+        <meta name="keywords" content={keywords} />
         <link rel="icon" href="/favicon.ico" sizes="48x48" />
         <link rel="icon" href="/icon.png" type="image/png" sizes="512x512" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="canonical" href={canonical} key="canonical" />
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="vilaPavlov" />
-        <meta property="og:locale" content="cs_CZ" />
+        <meta property="og:locale" content={ogLocales[locale]} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:url" content={canonical} />
+        <meta property="og:url" content={url} />
         <meta property="og:image" content={image} />
         <meta property="og:image:alt" content={ogImageAlt} />
 
@@ -57,8 +39,9 @@ export default function Layout({
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={image} />
       </Head>
+      <SeoLinks path="/" />
       <a href="#main" className="skip-link">
-        Přeskočit na obsah
+        {t.common.skip}
       </a>
       <Nav />
       <main id="main" tabIndex={-1}>

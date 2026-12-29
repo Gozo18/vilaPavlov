@@ -30,6 +30,7 @@
   }
 
   input,
+  select,
   textarea {
     display: block;
     margin-top: 0.3rem;
@@ -93,8 +94,31 @@
   margin-bottom: 1.1rem;
 }
 
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+
+  // datum i select stejně vysoké jako textová pole (i v iOS)
+  input,
+  select {
+    min-height: 2.9rem;
+  }
+}
+
+.hint {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: $ink-soft;
+}
+
 .status {
   margin: 1rem 0 0;
   text-align: center;
   font-weight: 600;
+
+  a {
+    text-decoration: underline;
+  }
 }

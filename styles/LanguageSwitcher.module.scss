@@ -1,0 +1,20 @@
+@import "./variables.scss";
+
+.switcher {
+  display: flex;
+  gap: 0.1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  a {
+    padding: 0.35rem 0.3rem;
+    border-radius: 8px;
+    color: $ink-soft;
+    text-decoration: none;
+
+    &[aria-current] {
+      background: $sand;
+      color: $ink;
+    }
+  }
+}

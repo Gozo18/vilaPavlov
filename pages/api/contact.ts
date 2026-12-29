@@ -14,6 +14,28 @@ const escapeHtml = (s: unknown) =>
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const LINK_RE = /https?:\/\/|www\./gi
 
+const APARTMENTS: Record<string, string> = {
+  single: "Jednolůžkový",
+  double: "Dvoulůžkový",
+  quad: "Čtyřlůžkový",
+}
+const LANGUAGES: Record<string, string> = {
+  cs: "čeština",
+  en: "angličtina",
+  de: "němčina",
+  pl: "polština",
+}
+
+// "2027-07-12" -> Date (UTC), neplatné datum -> null
+function parseDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null
+  const d = new Date(`${value}T00:00:00Z`)
+  return !isNaN(d.getTime()) && d.toISOString().startsWith(value) ? d : null
+}
+const formatDate = (d: Date) =>
+  `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}`
+const nightsLabel = (n: number) => `${n} ${n === 1 ? "noc" : n < 5 ? "noci" : "nocí"}`
+
 // Jednoduchý limit na IP (v paměti; na serverless je to jen částečná ochrana)
 const hits = new Map<string, number[]>()
 const WINDOW_MS = 10 * 60 * 1000
@@ -38,31 +60,63 @@ export default async function handler(
     const { website, elapsed } = body
     const name = String(body.name || "").trim()
     const email = String(body.email || "").trim()
-    const subject = String(body.subject || "").trim()
     const message = String(body.message || "").trim()
+    const arrivalRaw = String(body.arrival || "")
+    const departureRaw = String(body.departure || "")
+    const guests = String(body.guests || "")
+    const apartment = String(body.apartment || "")
 
     // Honeypot vyplněný = bot. Tvářit se, že vše proběhlo, ať se nezkouší dál.
     if (website) {
       return res.status(200).json({ success: true })
     }
-    // Příliš rychlé odeslání (< 3 s) = bot
-    if (typeof elapsed !== "number" || elapsed < 3000) {
+    // Bez času vyplnění jde o požadavek mimo náš formulář
+    if (typeof elapsed !== "number") {
       return res.status(200).json({ success: true })
     }
 
-    // Validace
-    if (
-      !name || name.length > 100 ||
-      !EMAIL_RE.test(email) || email.length > 200 ||
-      !subject || subject.length > 150 || /[\r\n]/.test(subject) ||
-      message.length < 10 || message.length > 3000
-    ) {
-      return res.status(400).json({ success: false, error: "Neplatná data" })
+    // Validace – text hlášky si podle kódu doplní formulář ve svém jazyce
+    const hasDates = Boolean(arrivalRaw || departureRaw)
+    const arrival = parseDate(arrivalRaw)
+    const departure = parseDate(departureRaw)
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague" }).format(new Date())
+    const invalid =
+      !name || name.length > 100
+        ? "name"
+        : !EMAIL_RE.test(email) || email.length > 200
+        ? "email"
+        : hasDates && (!arrival || !departure || departure <= arrival)
+        ? "dates"
+        : hasDates && arrivalRaw < today
+        ? "past"
+        : guests && !/^([1-9]|1[0-2])$/.test(guests)
+        ? "guests"
+        : message.length > 3000 || (!hasDates && message.length < 10)
+        ? "message"
+        : null
+    if (invalid) {
+      return res.status(400).json({ success: false, code: invalid })
     }
-    // Spam typicky obsahuje odkazy
-    if ((message.match(LINK_RE) || []).length > 1) {
-      return res.status(200).json({ success: true })
+
+    // Předmět sestavíme z termínu
+    let subject = `Dotaz z webu – ${name.replace(/\s+/g, " ")}`
+    let term = ""
+    if (arrival && departure) {
+      const nights = Math.round((departure.getTime() - arrival.getTime()) / 86400000)
+      term = `${formatDate(arrival)} – ${formatDate(departure)} (${nightsLabel(nights)})`
+      subject = `Poptávka ${term}${guests ? `, ${guests} os.` : ""}`
     }
+    const details = [
+      ["Termín", term || "neuveden"],
+      ["Počet osob", guests || "neuveden"],
+      ["Apartmán", APARTMENTS[apartment] || "je jedno"],
+      ["Jazyk webu", LANGUAGES[String(body.locale)] || "čeština"],
+    ]
+
+    // Podezřelé zprávy (rychlé odeslání, více odkazů) nezahazujeme,
+    // mohl by to být skutečný host. Jen je označíme v předmětu.
+    const suspicious =
+      elapsed < 3000 || (message.match(LINK_RE) || []).length > 1
 
     const forwarded = req.headers["x-forwarded-for"]
     const ip =
@@ -72,14 +126,18 @@ export default async function handler(
       req.socket?.remoteAddress ||
       "unknown"
     if (rateLimited(ip)) {
-      return res.status(429).json({ success: false, error: "Příliš mnoho požadavků" })
+      return res.status(429).json({
+        success: false,
+        code: "rate",
+      })
     }
 
-    const data = await resend.emails.send({
+    // Resend při chybě nevyhazuje výjimku, vrací ji v { error }
+    const { error } = await resend.emails.send({
       from: "info@vilapavlov.cz",
       to: ["info@vilapavlov.cz"],
       replyTo: email,
-      subject: `[vilaPavlov] : ${subject}`,
+      subject: `${suspicious ? "[Možný spam] " : ""}[vilaPavlov] : ${subject}`,
       html: `
       <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
       <html lang="cs">
@@ -102,6 +160,9 @@ export default async function handler(
               <h3>Máte nový e-mail od ${escapeHtml(name)}</h3>
               <h3>E-mailová adresa je: ${escapeHtml(email)} </h3>
               <div style="font-size: 16px;">
+              ${details
+                .map(([label, value]) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`)
+                .join("")}
               <p>Zpráva:</p>
               <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
               <br>
@@ -113,12 +174,14 @@ export default async function handler(
       </html>`,
     })
 
-    return res.status(200).json({ success: true, data })
+    if (error) {
+      console.error("Resend API error:", error)
+      return res.status(502).json({ success: false })
+    }
+
+    return res.status(200).json({ success: true })
   } catch (error) {
-    console.error("Resend API error:", error)
-    return res.status(500).json({
-      success: false,
-      error: error instanceof Error ? error.message : "Unknown error",
-    })
+    console.error("Contact form error:", error)
+    return res.status(500).json({ success: false })
   }
 }
