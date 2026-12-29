@@ -29,7 +29,7 @@ const de: Dictionary = {
   cta: { call: "Anrufen", inquire: "Anfragen", callLabel: "Anrufen" },
   hero: {
     eyebrow: "Vila Pavlov · Pension unter den Pollauer Bergen",
-    titleStart: "Wohnen mitten in den Weinbergen, mit Blick auf die",
+    titleStart: "Wohnen in Pavlov mitten in den Weinbergen, mit Blick auf die",
     titleEm: "Burg",
     lead: "Ein Neubau im malerischen Pavlov (Pollau), am Hang der Pollauer Berge über den Thaya-Stauseen. Apartments für 1–4 Personen und viele Freizeitmöglichkeiten direkt vor der Tür.",
     inquire: "Unterkunft anfragen",

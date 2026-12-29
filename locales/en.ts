@@ -29,7 +29,7 @@ const en: Dictionary = {
   cta: { call: "Call", inquire: "Enquire", callLabel: "Call" },
   hero: {
     eyebrow: "Vila Pavlov · Guesthouse below Pálava",
-    titleStart: "Stay among the vineyards, with a view of the",
+    titleStart: "Stay in Pavlov among the vineyards, with a view of the",
     titleEm: "castle",
     lead: "A newly built house in picturesque Pavlov, on the slopes of the Pálava Hills above the Nové Mlýny lakes. Apartments for 1–4 people and plenty to do right outside the door.",
     inquire: "Enquire about a stay",

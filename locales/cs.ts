@@ -28,7 +28,7 @@ const cs = {
   cta: { call: "Zavolat", inquire: "Poptat", callLabel: "Zavolat na číslo" },
   hero: {
     eyebrow: "Vila Pavlov · Penzion pod Pálavou",
-    titleStart: "Ubytování uprostřed vinic, s výhledem na",
+    titleStart: "Ubytování v Pavlově uprostřed vinic s výhledem na",
     titleEm: "hrad",
     lead: "Novostavba v malebném Pavlově, na úbočí Pálavských vrchů a nad Mušovskými jezery. Apartmány pro 1–4 osoby a široké spektrum vyžití hned za dveřmi.",
     inquire: "Poptat ubytování",

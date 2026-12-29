@@ -29,7 +29,7 @@ const pl: Dictionary = {
   cta: { call: "Zadzwoń", inquire: "Zapytaj", callLabel: "Zadzwoń pod numer" },
   hero: {
     eyebrow: "Vila Pavlov · Pensjonat pod Pálavą",
-    titleStart: "Noclegi wśród winnic z widokiem na",
+    titleStart: "Noclegi w Pavlovie wśród winnic z widokiem na",
     titleEm: "zamek",
     lead: "Nowy dom w malowniczym Pavlovie, na zboczu Wzgórz Pawłowskich nad Jeziorami Nowomłyńskimi. Apartamenty dla 1–4 osób i mnóstwo atrakcji tuż za drzwiami.",
     inquire: "Zapytaj o nocleg",
